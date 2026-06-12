@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030108">
+    <title>For Ereny ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Caveat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="scenes.css">
+
+</head>
+<body>
+<noscript><div class="no-js-warning">JavaScript is required to view the full experience. Please enable JavaScript and reload the page.</div></noscript>
+
+<!-- Scroll progress bar -->
+<div id="scroll-bar"></div>
+
+<!-- Custom cursor (desktop only) -->
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="cursor-dot"  id="cursor-dot"></div>
+
+<!-- Audio -->
+<audio id="bg-music" loop preload="auto" src="./kalimba.webm">
+    Your browser does not support the audio element.
+</audio>
+
+<!-- Music toggle -->
+<div class="audio-controls">
+    <button id="music-btn" type="button" aria-label="Play music" aria-pressed="false">
+        <div class="music-bars paused" id="music-bars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="music-label">Play Music</span>
+    </button>
+    <label class="volume-label" aria-label="Volume">
+        <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5" title="Volume">
+    </label>
+</div>
+
+<!-- Global particle canvas -->
+<canvas id="global-particles"></canvas>
+
+<!-- ════════════════════════════
+     INTRO SCENE
+════════════════════════════ -->
+<div id="intro-scene" role="main">
+    <p class="intro-subtitle">✦ A small gift, made with love ✦</p>
+    <div id="intro-text" aria-live="polite"></div>
+    <button id="enter-btn" type="button" aria-label="Enter the experience">Open Your Gift ✦</button>
+</div>
+
+<!-- ════════════════════════════
+     MAIN CONTENT
+════════════════════════════ -->
+<div id="main-content">
+
+    <!-- ─── § 1 FLOWER ─── -->
+    <section class="section flower-section" id="sec-flower">
+        <p class="section-label fade-up" style="margin-bottom:16px; text-align:center;">A bloom, for you</p>
+        <div class="flower-wrap fade-up delay-1" id="flower-area" aria-hidden="true">
+            <div class="stem"         id="flower-stem"></div>
+            <div class="stem-cover"></div>
+            <div class="petals-hub"   id="flower-petals"></div>
+            <div class="bloom-center" id="flower-center"></div>
+        </div>
+        <p class="flower-quote fade-up delay-1">
+            "I wanted to make something that stays longer than words."
+        </p>
+        <!-- Scroll hint shown on first section -->
+        <div class="scroll-hint" aria-hidden="true">
+            <div class="scroll-arrow"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ─── § 1.5 COUNTDOWN ─── -->
+    <section class="section" id="sec-countdown">
+        <p class="section-label fade-up">Tick tock...</p>
+        <h2 class="section-title fade-up delay-1">Days Until Your Birthday 🎂</h2>
+        <div class="countdown-container fade-up delay-1">
+            <div class="time-box"><span id="cd-days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="cd-mins">00</span><small>Minutes</small></div>
+            <div class="time-box"><span id="cd-secs">00</span><small>Seconds</small></div>
+        </div>
+        <p class="fade-up delay-2" style="margin-top: 1rem; color: rgba(255,255,255,0.7); font-style: italic; text-align: center;">Until we celebrate you again 🎉</p>
+    </section>
+
+    <!-- ─── § 2 MEMORIES ─── -->
+    <section class="section">
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-label fade-up">A Few Fragments</p>
+        <h2 class="section-title fade-up delay-1" style="margin-bottom:36px;">Of You</h2>
+
+        <div class="timeline-fade fade-up delay-2">
+            <div class="timeline-scroll" id="timeline" role="list">
+
+                <!-- Card 1 -->
+                <div class="memory-card" role="listitem">
+                    <div class="card-art" style="background:linear-gradient(135deg,#1a0533,#2d0d5a)">
+                        <img src="./EF.png" alt="Our Picture" class="memory-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Memory 01</span>
+                        <p class="card-text" dir="rtl">"صورتنا مع بعض ❤️"</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="memory-card" role="listitem">
+                    <div class="card-art" style="background:linear-gradient(135deg,#0d1a33,#0d2b3a)">
+                        <img src="./ايرني.jpg" alt="Joke Memory" class="memory-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Memory 02</span>
+                        <p class="card-text" dir="rtl">"عارف إنك بتتعصبي منها بس كان لازم أفكرك بيها 😂"</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="memory-card" role="listitem">
+                    <div class="card-art" style="background:linear-gradient(135deg,#1a1a00,#2a2206)">
+                        <img src="./amazing.jpg" alt="Memory 3" class="memory-img" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Memory 03</span>
+                        <p class="card-text" dir="rtl">"احلى رسمه شوفتها منك 🥹"</p>
+                    </div>
+                </div>
+
+                
+            </div>
+        <div class="drag-hint fade-up delay-2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 5l-4 4 4 4M15 5l4 4-4 4"/>
+            </svg>
+            Drag to explore
+        </div>
+        </div> <!-- /timeline-fade -->
+    </section>
+
+    <!-- ─── § 3 CONSTELLATION ─── -->
+    <section class="section" id="constellation-section">
+        <div class="constellation-ui fade-up">
+            <p class="section-label">Interactive</p>
+            <h2 class="section-title">Find the center.</h2>
+            <p class="constellation-hint desktop-hint">Hover the stars with your mouse please · Click the brightest one also 🥹</p>
+            <p class="constellation-hint mobile-hint">Tap the stars to see their names · Tap the brightest one 🥹</p>
+        </div>
+        <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+        <div id="pulse-overlay" aria-hidden="true"></div>
+    </section>
+
+    <!-- ─── § 4 LETTER ─── -->
+    <section class="section">
+        <div class="divider" aria-hidden="true"></div>
+        <div class="letter-outer">
+            <p class="letter-stamp fade-up">✉ A letter, written just for you ✉</p>
+            <div class="letter-paper fade-up delay-1" id="letter-box" role="article" aria-label="A letter">
+                <div class="letter-content" id="letter-content" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── § 5 CAKE ─── -->
+    <section class="section cake-section" id="cake-section">
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-label fade-up">Make a wish</p>
+        <h2 class="section-title fade-up delay-1">Blow out the candle 🕯️</h2>
+        <p class="cake-hint fade-up delay-2">Click the flame — or blow into your mic</p>
+
+        <div class="cake-wrap fade-up delay-2" id="cake-wrap" aria-label="Birthday cake">
+            <canvas id="cake-canvas"></canvas>
+            <div class="cake-blown-msg" id="cake-blown-msg">
+                <span>🎉</span> Make it count!
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── § 6 FINALE ─── -->
+    <section class="section final-section">
+        <p class="section-label fade-up">One more thing</p>
+        <button id="final-btn" type="button" class="fade-up delay-1" aria-label="See the final surprise">
+            ✨ One Last Thing...
+        </button>
+    </section>
+
+</div><!-- /main-content -->
+
+<!-- ════════════════════════════
+     GALAXY SCENE
+════════════════════════════ -->
+<div id="galaxy-scene" role="dialog" aria-modal="true" aria-label="Birthday message">
+    <canvas id="galaxy-canvas"></canvas>
+    <div class="galaxy-texts">
+        <div class="galaxy-line" id="gl-1">I made a little universe just for you 💜</div>
+        <div class="galaxy-line" id="gl-2" style="display:none">Happy Birthday, Ereny.</div>
+        <div class="galaxy-line sub" id="gl-3" style="display:none">— made with love, Bugs, and JavaScript</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="scenes.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
